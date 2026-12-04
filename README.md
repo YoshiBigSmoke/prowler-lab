@@ -28,3 +28,25 @@ prowler github --repository YoshiBigSmoke/prowler-lab --check repository_default
 Raw outputs are in [`evidence/`](evidence/).
 
 The same configuration as an active ruleset (a `required_status_checks` rule with an empty list) already reports `FAIL` on `master`.
+
+## 2. zizmor line numbers and one FAIL per location
+
+- Issue: [prowler-cloud/prowler#13681](https://github.com/prowler-cloud/prowler/issues/13681)
+- Fix for points 1 and 2: [prowler-cloud/prowler#13684](https://github.com/prowler-cloud/prowler/pull/13684)
+
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) is **intentionally vulnerable** (template injection on line 10). GitHub Actions and Issues are disabled in this repository, so it never runs.
+
+zizmor reports one finding on line 10 ([`evidence/zizmor-plain.txt`](evidence/zizmor-plain.txt)). The JSON output has three locations (`Hidden`, `Primary`, `Related`) with 0-based rows ([`evidence/zizmor.json`](evidence/zizmor.json)).
+
+Reproduce:
+
+```bash
+prowler github --repository YoshiBigSmoke/prowler-lab --check githubactions_workflow_security_scan
+```
+
+| Prowler | Result |
+|---|---|
+| `master` (`a38d6d62a`) | 3 `FAIL`, at `lines 9-10`, `line 9` and `line 9`, all with the same finding UID |
+| #13684 | 1 `FAIL` at `line 10` (the `Primary` location) |
+
+Both runs used zizmor 1.32.0. Raw outputs are in [`evidence/`](evidence/).

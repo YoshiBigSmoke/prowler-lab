@@ -1,0 +1,1 @@
+FAIL | GitHub Actions security issue in .github/workflows/ci.yml at line 10: code injection via template expansion. Confidence: High. Details: may expand into attacker-controllable code.
