@@ -1,0 +1,1 @@
+PASS | Repository prowler-lab does enforce status checks.
