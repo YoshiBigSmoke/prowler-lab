@@ -1,6 +1,6 @@
 # prowler-lab
 
-Public lab repository for reproducing two Prowler bug reports. Branch protection settings are only visible to repository admins, so the configuration and the results are documented here.
+Public lab repository for reproducing Prowler bug reports. Branch protection settings are only visible to repository admins, so the configuration and the results are documented here.
 
 ## 1. Classic branch protection that requires no status checks
 
@@ -65,6 +65,8 @@ prowler github --repository YoshiBigSmoke/prowler-lab --check githubactions_work
 Both runs used zizmor 1.32.0. Raw outputs are in [`evidence/`](evidence/).
 
 ## 3. zizmor and tokens in the environment
+
+- Issue: [prowler-cloud/prowler#14204](https://github.com/prowler-cloud/prowler/issues/14204)
 
 Prowler runs zizmor with the user's environment, and zizmor reads `GH_TOKEN` and `GITHUB_TOKEN` from it. The result of the scan depends on them.
 
