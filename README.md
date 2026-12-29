@@ -29,6 +29,19 @@ Raw outputs are in [`evidence/`](evidence/).
 
 The same configuration as an active ruleset (a `required_status_checks` rule with an empty list) already reports `FAIL` on `master`.
 
+### With a ruleset that is not active
+
+- Test: [prowler-cloud/prowler#14202](https://github.com/prowler-cloud/prowler/pull/14202)
+
+Same classic protection, plus a **disabled** ruleset on the default branch that requires `ci/build` ([`evidence/inactive-ruleset-api.json`](evidence/inactive-ruleset-api.json), [`evidence/inactive-ruleset-classic-api.json`](evidence/inactive-ruleset-classic-api.json)). The ruleset was temporary and has been removed. To reproduce, create it again and run the same command.
+
+| Prowler | Result |
+|---|---|
+| Before #13683 | `PASS` Repository prowler-lab does enforce status checks. |
+| `master` with #13683 | `FAIL` Repository prowler-lab has status checks configured in a ruleset, but the ruleset is not active. |
+
+Raw output: [`evidence/inactive-ruleset-prowler.txt`](evidence/inactive-ruleset-prowler.txt).
+
 ## 2. zizmor line numbers and one FAIL per location
 
 - Issue: [prowler-cloud/prowler#13681](https://github.com/prowler-cloud/prowler/issues/13681)

@@ -1,0 +1,4 @@
+== before #13683 (parent of 0cc39d562)
+PASS | Repository prowler-lab does enforce status checks. | 5.56.0
+== master with #13683 (scanned from the #14202 branch, which only adds a test)
+FAIL | Repository prowler-lab has status checks configured in a ruleset, but the ruleset is not active. | 5.56.0
