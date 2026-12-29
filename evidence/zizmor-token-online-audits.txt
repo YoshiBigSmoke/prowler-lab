@@ -1,0 +1,8 @@
+== no token
+unpinned-uses | High | 9 | action is not pinned to a hash (required by blanket policy)
+unpinned-uses | High | 10 | action is not pinned to a hash (required by blanket policy)
+== valid token
+known-vulnerable-actions | High | 8 | GHSA-cxww-7g56-2vh6
+known-vulnerable-actions | High | 9 | GHSA-cxww-7g56-2vh6
+unpinned-uses | High | 9 | action is not pinned to a hash (required by blanket policy)
+unpinned-uses | High | 10 | action is not pinned to a hash (required by blanket policy)

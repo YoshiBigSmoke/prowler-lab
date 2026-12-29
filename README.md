@@ -63,3 +63,22 @@ prowler github --repository YoshiBigSmoke/prowler-lab --check githubactions_work
 | #13684 | 1 `FAIL` at `line 10` (the `Primary` location) |
 
 Both runs used zizmor 1.32.0. Raw outputs are in [`evidence/`](evidence/).
+
+## 3. zizmor and tokens in the environment
+
+Prowler runs zizmor with the user's environment, and zizmor reads `GH_TOKEN` and `GITHUB_TOKEN` from it. The result of the scan depends on them.
+
+```bash
+export GITHUB_PERSONAL_ACCESS_TOKEN=<valid token>
+env -u GH_TOKEN GITHUB_TOKEN=ghp_invalid000 prowler github --repository encode/httpx --check githubactions_workflow_security_scan
+```
+
+| Prowler | `GITHUB_TOKEN` | Result for `encode/httpx` |
+|---|---|---|
+| `master` (`6ed8922ee`) | not set | `FAIL` (16 found) |
+| `master` (`6ed8922ee`) | invalid | `PASS` |
+| zizmor run with `--offline` | invalid | `FAIL` (16 found) |
+
+With an invalid token zizmor stops before auditing ([`evidence/zizmor-token-invalid-stderr.txt`](evidence/zizmor-token-invalid-stderr.txt)). Prowler output: [`evidence/zizmor-token-prowler-httpx.txt`](evidence/zizmor-token-prowler-httpx.txt).
+
+Online audits only run with a valid token. [`repro/vulnerable-action.yml`](repro/vulnerable-action.yml) uses `actions/download-artifact` v4.1.2 (GHSA-cxww-7g56-2vh6); to try it, copy it to `.github/workflows/` in another directory and run zizmor there with and without `GH_TOKEN`. Results: [`evidence/zizmor-token-online-audits.txt`](evidence/zizmor-token-online-audits.txt).

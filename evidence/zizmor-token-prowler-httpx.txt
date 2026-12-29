@@ -1,0 +1,9 @@
+== offline fix, invalid GITHUB_TOKEN
+17 rows
+FAIL | Repository httpx has GitHub Actions workflow security issues detected by zizmor (16 found).
+== master, invalid GITHUB_TOKEN
+1 rows
+PASS | Repository httpx has no GitHub Actions workflow security issues detected by zizmor.
+== master, no GITHUB_TOKEN or GH_TOKEN
+17 rows
+FAIL | Repository httpx has GitHub Actions workflow security issues detected by zizmor (16 found).

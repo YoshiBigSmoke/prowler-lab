@@ -1,0 +1,9 @@
+ INFO zizmor: 🌈 zizmor v1.32.0
+fatal: no audit was performed
+'impostor-commit' audit failed on file://repo/.github/workflows/ci.yml
+
+Caused by:
+    0: error in 'impostor-commit' audit
+    1: couldn't list tags for tj-actions/changed-files
+    2: request error while accessing GitHub API
+    3: HTTP status client error (401 Unauthorized) for url (https://github.com/tj-actions/changed-files.git/git-upload-pack)
